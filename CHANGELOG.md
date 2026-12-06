@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Petsafe Smart Feed integration, created from the Gladys JavaScript template.
+- First version of the Petsafe Smart Feed integration: one device per feeder (feed button, slow feed switch, food level), through the PetSafe cloud with a Cognito client id and refresh token.
+- Scene trigger `food_low`, scene actions `feed_now` and `refresh_feeders`, and the `feeders_status` dashboard widget.
+- Connection test action, documentation and manifest texts in English, French, German and Spanish.
+- SDK `@gladysassistant/integration-sdk` checked: already at the latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices and weather example of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-petsafe-smart-feed/commits/main
