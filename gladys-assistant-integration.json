@@ -3,79 +3,96 @@
   "type": "device",
   "name": "Petsafe Smart Feed",
   "description": {
-    "en": "Distributeurs de croquettes PetSafe",
-    "fr": "Intégration Petsafe Smart Feed pour Gladys Assistant.",
-    "de": "Petsafe Smart Feed-Integration für Gladys Assistant.",
-    "es": "Integración de Petsafe Smart Feed para Gladys Assistant."
+    "en": "Control your PetSafe Smart Feed pet feeders from Gladys",
+    "fr": "Pilotez vos distributeurs de croquettes PetSafe Smart Feed",
+    "de": "Steuern Sie Ihre PetSafe Smart Feed Futterautomaten",
+    "es": "Controle sus comederos automáticos PetSafe Smart Feed"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-petsafe-smart-feed:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-petsafe-smart-feed/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The integration signs in to the PetSafe cloud with your Cognito app client id and refresh token (your password is never stored). See the documentation to get them.",
+        "fr": "L'intégration se connecte au cloud PetSafe avec l'identifiant client Cognito et le jeton de rafraîchissement (le mot de passe n'est jamais stocké). Voir la documentation.",
+        "de": "Die Integration meldet sich mit Cognito-Client-ID und Refresh-Token bei der PetSafe-Cloud an (das Passwort wird nie gespeichert). Siehe Dokumentation.",
+        "es": "La integración accede a la nube PetSafe con el id de cliente Cognito y el token de actualización (la contraseña nunca se guarda). Vea la documentación."
+      }
     },
     {
-      "key": "latitude",
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Cognito client id",
+        "fr": "Identifiant client Cognito",
+        "de": "Cognito-Client-ID",
+        "es": "Id de cliente Cognito"
+      },
+      "placeholder": {
+        "en": "e.g. 1a2b3c4d5e...",
+        "fr": "ex. 1a2b3c4d5e...",
+        "de": "z. B. 1a2b3c4d5e...",
+        "es": "p. ej. 1a2b3c4d5e..."
+      },
+      "required": true
+    },
+    {
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
+      },
+      "required": true
+    },
+    {
+      "key": "meal_portions",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Portions per meal",
+        "fr": "Portions par repas",
+        "de": "Portionen pro Mahlzeit",
+        "es": "Porciones por comida"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Portions of 1/8 cup dispensed by the Feed button.",
+        "fr": "Portions de 1/8 de tasse distribuées par le bouton Nourrir.",
+        "de": "Portionen à 1/8 Tasse pro Füttern-Taste.",
+        "es": "Porciones de 1/8 de taza al pulsar Alimentar."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 1,
+      "min": 1,
+      "max": 16
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +102,200 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the PetSafe connection",
+        "fr": "Tester la connexion PetSafe",
+        "de": "PetSafe-Verbindung testen",
+        "es": "Probar la conexión PetSafe"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "food_low",
+      "label": {
+        "en": "Food running low",
+        "fr": "Croquettes bientôt épuisées",
+        "de": "Futter wird knapp",
+        "es": "Comida casi agotada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A feeder reports a low or empty food level.",
+        "fr": "Un distributeur signale un niveau de croquettes bas ou vide.",
+        "de": "Ein Futterautomat meldet niedrigen oder leeren Futterstand.",
+        "es": "Un comedero indica un nivel de comida bajo o vacío."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Feeder",
+            "fr": "Distributeur",
+            "de": "Futterautomat",
+            "es": "Comedero"
+          }
         },
         {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Level",
+            "fr": "Niveau",
+            "de": "Stand",
+            "es": "Nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "low",
+              "label": {
+                "en": "Low",
+                "fr": "Bas",
+                "de": "Niedrig",
+                "es": "Bajo"
+              }
+            },
+            {
+              "value": "empty",
+              "label": {
+                "en": "Empty",
+                "fr": "Vide",
+                "de": "Leer",
+                "es": "Vacío"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Level",
+            "fr": "Niveau",
+            "de": "Stand",
+            "es": "Nivel"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "feed_now",
+      "label": {
+        "en": "Feed the pet",
+        "fr": "Nourrir l'animal",
+        "de": "Tier füttern",
+        "es": "Alimentar a la mascota"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Dispense a meal from a feeder.",
+        "fr": "Distribue un repas depuis un distributeur.",
+        "de": "Gibt eine Mahlzeit aus einem Futterautomaten aus.",
+        "es": "Sirve una comida desde un comedero."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Feeder",
+            "fr": "Distributeur",
+            "de": "Futterautomat",
+            "es": "Comedero"
+          },
           "required": true
+        },
+        {
+          "key": "portions",
+          "type": "number",
+          "label": {
+            "en": "Portions (1/8 cup)",
+            "fr": "Portions (1/8 de tasse)",
+            "de": "Portionen (1/8 Tasse)",
+            "es": "Porciones (1/8 de taza)"
+          },
+          "required": false,
+          "min": 1,
+          "max": 16
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "dispensed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Meal dispensed",
+            "fr": "Repas distribué",
+            "de": "Mahlzeit ausgegeben",
+            "es": "Comida servida"
+          }
+        },
+        {
+          "key": "portions",
+          "type": "number",
+          "label": {
+            "en": "Portions",
+            "fr": "Portions",
+            "de": "Portionen",
+            "es": "Porciones"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_feeders",
+      "label": {
+        "en": "Refresh the feeders",
+        "fr": "Rafraîchir les distributeurs",
+        "de": "Futterautomaten aktualisieren",
+        "es": "Actualizar los comederos"
+      },
+      "description": {
+        "en": "Read the feeders again from the PetSafe cloud.",
+        "fr": "Relit les distributeurs depuis le cloud PetSafe.",
+        "de": "Liest die Futterautomaten erneut aus der PetSafe-Cloud.",
+        "es": "Vuelve a leer los comederos desde la nube PetSafe."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "feeders",
+          "type": "number",
+          "label": {
+            "en": "Feeders found",
+            "fr": "Distributeurs trouvés",
+            "de": "Gefundene Futterautomaten",
+            "es": "Comederos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "feeders_status",
+      "label": {
+        "en": "Pet feeders",
+        "fr": "Distributeurs",
+        "de": "Futterautomaten",
+        "es": "Comederos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Food level of each feeder and a button to feed now.",
+        "fr": "Niveau de croquettes de chaque distributeur et bouton pour nourrir.",
+        "de": "Futterstand jedes Automaten und Taste zum Füttern.",
+        "es": "Nivel de comida de cada comedero y botón para alimentar."
+      },
+      "icon": "package",
+      "action_timeout_seconds": 30
     }
   ]
 }
