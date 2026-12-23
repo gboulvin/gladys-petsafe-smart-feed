@@ -73,3 +73,12 @@ test('a refused authentication throws', async () => {
   const client = createClient(config, { fetchImpl: async () => json({}, 400) });
   await assert.rejects(client.listFeeders(), { name: 'PetsafeError', status: 400 });
 });
+
+test('every request carries a deadline', async () => {
+  const { fetchImpl, calls } = fakeFetch([{ thing_name: 'a' }]);
+  await createClient(config, { fetchImpl }).listFeeders();
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    assert.ok(call.init.signal instanceof AbortSignal);
+  }
+});
