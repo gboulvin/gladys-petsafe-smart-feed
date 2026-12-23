@@ -11,6 +11,10 @@
 export const API_BASE = 'https://platform.cloud.petsafe.net/smart-feed/';
 export const COGNITO_URL = 'https://cognito-idp.us-east-1.amazonaws.com/';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 // food_low_status reported by the feeder.
 export const FOOD_LEVEL = { FULL: 0, LOW: 1, EMPTY: 2 };
 
@@ -48,6 +52,7 @@ export function createClient(config, { fetchImpl = fetch, now = Date.now } = {})
     }
     const response = await fetchImpl(COGNITO_URL, {
       method: 'POST',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: {
         'Content-Type': 'application/x-amz-json-1.1',
         'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
@@ -75,6 +80,7 @@ export function createClient(config, { fetchImpl = fetch, now = Date.now } = {})
       method,
       headers: { token: await getToken(), 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       if (response.status === 401 || response.status === 403) {
